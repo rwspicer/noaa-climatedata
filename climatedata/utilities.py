@@ -109,6 +109,7 @@ def get_data_for_temporal_extent(callback, **kwargs):
         kwargs['enddate'] = dr[1].strftime( '%Y-%m-%d')
 
         rsp = depaginate(callback, **kwargs)
+        # print(rsp)
         results += rsp['results']
 
     return {

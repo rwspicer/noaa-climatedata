@@ -38,8 +38,8 @@ names = {
 
 units = {
     "PRCP" : "tenths of mm", 
-    "SNOW" : "tenths of mm",
-    "SNWD" : 'tenths of mm',
+    "SNOW" : "mm",
+    "SNWD" : 'mm',
     "TMIN" : 'tenths of °C',
     "TMAX" : 'tenths of °C',
     "TOBS" : 'tenths of °C',
@@ -54,18 +54,21 @@ def mm_to_in(x):
 def c_to_f(x):
     return (x * 9/5) + 32
 
+def identity(x):
+    return x
+
 conversions = {
     "PRCP" : {
         'to_mm': from_tenths, 
         'to_in':lambda x: mm_to_in(from_tenths(x))
     }, 
     "SNOW" : {
-        'to_mm': from_tenths, 
-        'to_in':lambda x: mm_to_in(from_tenths(x))
+        'to_mm': identity, 
+        'to_in':lambda x: mm_to_in(identity(x))
     }, 
     "SNWD" : {
-        'to_mm': from_tenths, 
-        'to_in':lambda x: mm_to_in(from_tenths(x))
+        'to_mm': identity, 
+        'to_in':lambda x: mm_to_in(identity(x))
     }, 
     "TMIN" : {
         'to_deg_c': from_tenths,

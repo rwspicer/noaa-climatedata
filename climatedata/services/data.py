@@ -12,7 +12,8 @@ filters = {
     'datatypeid':   globals.default,
     'locationid':   globals.default,
     'stationid':    globals.default,
-    'includemetadata': lambda a, oa: a in ['true', 'false']
+    'includemetadata': lambda a, oa: a in ['true', 'false'],
+    'units': lambda a, oa: a in ['metric']
 }
 
 filters.update(globals.filters)
